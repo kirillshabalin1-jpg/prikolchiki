@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Нескінченні приколи</title>
+<style>
+:root{--bg1:#eef1ff;--bg2:#fdeef6;--b1:#a5b4fc;--b2:#f9a8d4;--b3:#99f6e4;--ink:#1c1b2e;--mute:#6b6a82;--glass:rgba(255,255,255,.45);--edge:rgba(255,255,255,.7);--shadow:rgba(80,70,160,.18);--acc:#6d5efc;--acc-ink:#fff;--chip:rgba(255,255,255,.55);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0d0c1f;--bg2:#1a1030;--b1:#4c3fd1;--b2:#c026d3;--b3:#0e9f9a;--ink:#f1f0ff;--mute:#a3a1c4;--glass:rgba(30,28,60,.45);--edge:rgba(255,255,255,.14);--shadow:rgba(0,0,0,.45);--acc:#8b7dff;--acc-ink:#0d0c1f;--chip:rgba(255,255,255,.08);color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#0d0c1f;--bg2:#1a1030;--b1:#4c3fd1;--b2:#c026d3;--b3:#0e9f9a;--ink:#f1f0ff;--mute:#a3a1c4;--glass:rgba(30,28,60,.45);--edge:rgba(255,255,255,.14);--shadow:rgba(0,0,0,.45);--acc:#8b7dff;--acc-ink:#0d0c1f;--chip:rgba(255,255,255,.08);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(135deg,var(--bg1),var(--bg2));overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.65;z-index:0;animation:drift 22s ease-in-out infinite alternate}
+.blob.a{width:46vmax;height:46vmax;background:var(--b1);top:-14vmax;left:-10vmax}
+.blob.b{width:40vmax;height:40vmax;background:var(--b2);bottom:-12vmax;right:-8vmax;animation-delay:-8s}
+.blob.c{width:28vmax;height:28vmax;background:var(--b3);top:40%;left:45%;animation-delay:-14s;opacity:.4}
+@keyframes drift{to{transform:translate(6vmax,4vmax) scale(1.12)}}
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+header{text-align:center;margin:10px 0 28px}
+h1{font-weight:600;font-size:clamp(26px,4.4vw,44px);letter-spacing:-.02em;margin:0}
+h1 span{background:linear-gradient(90deg,var(--acc),#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--mute);margin:8px 0 0;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.win{translate:var(--dx,0px) var(--dy,0px);animation:float 9s ease-in-out infinite;background:var(--glass);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--edge);border-radius:22px;box-shadow:0 20px 50px var(--shadow),inset 0 1px 0 var(--edge)}
+.win:nth-child(2){animation-delay:-3s}.win.fav{animation-delay:-6s}
+@keyframes float{50%{transform:translateY(-7px)}}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;cursor:grab;user-select:none;touch-action:none;border-bottom:1px solid var(--edge);font-size:13px;color:var(--mute)}
+.bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.bar .t{margin-left:6px;font-weight:500;color:var(--ink)}
+.body{padding:16px}
+label{display:block;font-size:12px;color:var(--mute);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+label:first-child{margin-top:0}
+textarea{width:100%;min-height:96px;resize:vertical;padding:12px 14px;border-radius:14px;border:1px solid var(--edge);background:var(--chip);color:var(--ink);font:inherit;font-size:15px;outline:none}
+textarea:focus{border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--edge);background:var(--chip);color:var(--ink);padding:6px 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;transition:.2s}
+.chip:hover{transform:translateY(-1px)}
+.chip.on{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.row{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.btn{flex:1;border:0;border-radius:14px;padding:13px 16px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;background:var(--acc);color:var(--acc-ink);transition:.2s;box-shadow:0 8px 22px var(--shadow)}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:var(--chip);color:var(--ink);box-shadow:none;border:1px solid var(--edge);flex:0 0 auto}
+.btn.ghost.on{background:var(--acc);color:var(--acc-ink)}
+.stream{max-height:62vh;overflow:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px}
+.joke{padding:16px 18px;border-radius:16px;background:var(--chip);border:1px solid var(--edge);font-size:17px;line-height:1.5;animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both;position:relative}
+.joke small{display:block;margin-top:10px;font-size:12px;color:var(--mute)}
+.joke .acts{position:absolute;right:10px;top:8px;display:flex;gap:2px;opacity:.55;transition:.2s}
+.joke:hover .acts{opacity:1}
+.joke .acts button{border:0;background:none;color:var(--ink);cursor:pointer;font-size:15px;padding:4px 6px;border-radius:8px}
+.joke{padding-right:68px}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.empty{color:var(--mute);text-align:center;padding:44px 10px;font-size:15px}
+.note{font-size:12px;color:var(--mute);margin-top:12px;text-align:center}
+.fav{margin-top:22px}
+.favlist{display:flex;flex-direction:column;gap:8px;max-height:200px;overflow:auto;font-size:14px}
+.favlist div{padding:10px 12px;border-radius:12px;background:var(--chip);border:1px solid var(--edge)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}.dots b{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:bl 1s infinite}.dots b:nth-child(2){animation-delay:.15s}.dots b:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.2;transform:translateY(-3px)}}
+.theme{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:5;border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:16px}
+</style>
+</head>
+<body>
+<div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+<button class="theme" id="theme" title="Тема" aria-label="Змінити тему">◐</button>
+<main>
+<header>
+<h1>Нескінченні <span>приколи</span></h1>
+<p>Опиши контекст — і отримуй жарти, які справді про нього. Скільки завгодно.</p>
+</header>
+<div class="grid">
+<div>
+<section class="win" id="w1">
+<div class="bar"><i style="background:#ff6b6b"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="t">Контекст</span></div>
+<div class="body">
+<label for="ctx">Про що жартуємо?</label>
+<textarea id="ctx" placeholder="Напр.: програміст у понеділок, який п’є третю каву й чинить баг у проді"></textarea>
+<div class="chips" id="ex"></div>
+<label>Стиль</label>
+<div class="chips" id="styles"></div>
+<div class="row">
+<button class="btn" id="go">Згенерувати</button>
+<button class="btn ghost" id="auto" title="Підвантажувати нові жарти під час прокрутки">∞ Автопотік</button>
+</div>
+<div class="note" id="mode"></div>
+</div>
+</section>
+<section class="win fav" id="w3">
+<div class="bar"><i style="background:#ff6b6b"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="t">Улюблене ♥</span></div>
+<div class="body"><div class="favlist" id="favs"><span style="color:var(--mute)">Тут будуть жарти, які ти збережеш.</span></div></div>
+</section>
+</div>
+<section class="win" id="w2">
+<div class="bar"><i style="background:#ff6b6b"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="t">Стрічка приколів</span></div>
+<div class="body">
+<div class="stream" id="stream"><div class="empty" id="empty">Введи контекст зліва й тисни «Згенерувати».<br>Далі — тільки «Ще» або прокрутка.</div><div id="sent" style="height:1px"></div></div>
+<div class="row"><button class="btn" id="more" style="display:none">Ще приколів</button></div>
+</div>
+</section>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const STYLES=["Універсальний","Каламбур","Абсурд","Сухий сарказм","Анекдот"];
+const EXAMPLES=["Програміст у понеділок","Кава зранку","Одеса влітку","Кіт, який керує домом","Дедлайн завтра"];
+let style=STYLES[0],auto=false,busy=false,sample=null,seen=[],favs=[],ctxUsed="";
+// теми
+let dark=matchMedia("(prefers-color-scheme:dark)").matches;
+$("#theme").onclick=()=>{dark=!dark;document.documentElement.dataset.theme=dark?"dark":"light"};
+// чипи
+STYLES.forEach(s=>{const b=document.createElement("button");b.className="chip"+(s===style?" on":"");b.textContent=s;b.onclick=()=>{style=s;[...$("#styles").children].forEach(c=>c.classList.toggle("on",c===b))};$("#styles").append(b)});
+EXAMPLES.forEach(e=>{const b=document.createElement("button");b.className="chip";b.textContent=e;b.onclick=()=>{$("#ctx").value=e;run(true)};$("#ex").append(b)});
+// локальний запасний генератор (працює без ШІ)
+const TPL=["Кажуть, «{c}» — це не проблема, а спосіб Всесвіту перевірити, чи ти ще смієшся.","Якби «{c}» був людиною, він би вже тричі запізнився й сказав, що «це було заплановано».","Я не кажу, що «{c}» мене дістало. Просто моє око почало смикатися в ритмі джазу.","Перша стадія прийняття «{c}»: заперечення. Друга: ще одна кава. Третя: мем.","Мудрість дня: «{c}» не зникає, якщо на нього довго й красномовно дивитися.","Мій план на «{c}»: оптимізм, надія й чітка вкладка «а що, як воно саме розсмокчеться».","«{c}» — це коли план Б теж має план Б, а той — запасний вихід у Нікуди.","Психолог питає: «Що для вас {c}?» Я: «Це не питання, це моє хобі».","Історія вчить: усі, хто недооцінив «{c}», потім розповідали про це на співбесідах.","Офіційно «{c}» — виклик. Неофіційно — сюжет для стендапу, який я ще не купив."];
+function localJokes(c,n){const out=[];const pool=TPL.filter(t=>!seen.includes(t.replace("{c}",c)));(pool.length?pool:TPL).sort(()=>Math.random()-.5).slice(0,n).forEach(t=>out.push(t.replace("{c}",c)));return out}
+// ШІ-генерація
+async function aiJokes(c,n){
+ const prompt="Ти — винахідливий комік. Контекст: «"+c+"». Стиль: "+style+".\nВигадай "+n+" НОВІ короткі жарти (1–3 речення), які прямо спираються на деталі контексту, а не загальні. Без образ і вульгарності. Мова — та сама, що в контексті.\nНе повторюй і не перефразовуй уже сказане: "+JSON.stringify(seen.slice(-14))+"\nПоверни ТІЛЬКИ JSON-масив рядків, без пояснень і markdown.";
+ const r=await sample(prompt,{modelTier:"quick",cache:false});
+ const m=(r.text||"").replace(/```json|```/g,"").match(/\[[\s\S]*\]/);
+ const arr=JSON.parse(m[0]);return arr.filter(x=>typeof x==="string"&&x.trim()).slice(0,n);
+}
+// ШІ через публічний безкоштовний сервіс (для GitHub-версії, без ключа)
+async function webJokes(c,n){
+ const prompt="Ти — винахідливий комік. Контекст: «"+c+"». Стиль: "+style+". Вигадай "+n+" НОВІ короткі жарти (1–3 речення), які прямо спираються на деталі контексту. Без образ і вульгарності. Мова — та сама, що в контексті. Не повторюй: "+JSON.stringify(seen.slice(-10))+". Поверни ТІЛЬКИ JSON-масив рядків.";
+ const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),20000);
+ try{
+  const r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt)+"?model=openai",{signal:ctl.signal});
+  if(!r.ok)throw 0;
+  const m=(await r.text()).replace(/```json|```/g,"").match(/\[[\s\S]*\]/);
+  const arr=JSON.parse(m[0]).filter(x=>typeof x==="string"&&x.trim()).slice(0,n);
+  if(!arr.length)throw 0;return arr;
+ }finally{clearTimeout(t)}
+}
+function setMode(t){$("#mode").textContent=t}
+function card(text,c){
+ const d=document.createElement("div");d.className="joke";
+ const p=document.createElement("span");p.textContent=text;
+ const a=document.createElement("div");a.className="acts";
+ const cp=document.createElement("button");cp.textContent="⧉";cp.title="Копіювати";
+ cp.onclick=async()=>{try{await navigator.clipboard.writeText(text);cp.textContent="✓";setTimeout(()=>cp.textContent="⧉",1200)}catch(e){}};
+ const hv=document.createElement("button");hv.textContent="♡";hv.title="У вибране";
+ hv.onclick=()=>{if(!favs.includes(text)){favs.unshift(text);renderFavs()}hv.textContent="♥"};
+ a.append(hv,cp);
+ const s=document.createElement("small");s.textContent="контекст: "+(c.length>46?c.slice(0,46)+"…":c);
+ d.append(a,p,s);return d;
+}
+function renderFavs(){const box=$("#favs");box.textContent="";favs.forEach(f=>{const d=document.createElement("div");d.textContent=f;box.append(d)});try{localStorage.setItem("pk_favs",JSON.stringify(favs.slice(0,40)))}catch(e){}}
+async function run(reset){
+ if(busy)return;const c=$("#ctx").value.trim();
+ if(!c){$("#ctx").focus();return}
+ busy=true;$("#go").disabled=true;$("#more").disabled=true;
+ const st=$("#stream");
+ if(reset||c!==ctxUsed){[...st.querySelectorAll(".joke")].forEach(n=>n.remove());seen=[];ctxUsed=c}
+ $("#empty").style.display="none";$("#more").style.display="block";
+ const ld=document.createElement("div");ld.className="empty";ld.innerHTML='<span class="dots"><b></b><b></b><b></b></span>';st.insertBefore(ld,$("#sent"));
+ let list=[];
+ try{
+  if(!sample)sample=await claude.use("sample");
+  if(!sample)throw 0;
+  list=await aiJokes(c,3);setMode("Жарти генерує Claude на основі твого контексту");
+ }catch(e){
+  try{list=await webJokes(c,3);setMode("Жарти генерує ШІ (публічний сервіс)")}
+  catch(e2){list=localJokes(c,3);setMode("ШІ-сервіс недоступний, тому працюють прості шаблони. Спробуй ще раз пізніше.")}
+ }
+ ld.remove();
+ list.forEach(j=>{seen.push(j);st.insertBefore(card(j,c),$("#sent"))});
+ busy=false;$("#go").disabled=false;$("#more").disabled=false;
+ if(reset)st.scrollTop=0;
+}
+$("#go").onclick=()=>run(true);
+$("#more").onclick=()=>run(false);
+$("#ctx").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))run(true)});
+$("#auto").onclick=e=>{auto=!auto;e.currentTarget.classList.toggle("on",auto)};
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&auto&&!busy&&ctxUsed)run(false)},{root:$("#stream"),threshold:.1}).observe($("#sent"));
+// перетягування вікон
+document.querySelectorAll(".win").forEach(w=>{
+ const bar=w.querySelector(".bar");let sx,sy,ox=0,oy=0,on=false;
+ bar.addEventListener("pointerdown",e=>{if(matchMedia("(max-width:820px)").matches)return;on=true;sx=e.clientX;sy=e.clientY;bar.setPointerCapture(e.pointerId);bar.style.cursor="grabbing";w.style.zIndex=9;w.style.position="relative"});
+ bar.addEventListener("pointermove",e=>{if(!on)return;w.style.setProperty("--dx",ox+e.clientX-sx+"px");w.style.setProperty("--dy",oy+e.clientY-sy+"px")});
+ bar.addEventListener("pointerup",e=>{if(!on)return;on=false;ox+=e.clientX-sx;oy+=e.clientY-sy;bar.style.cursor="grab"});
+});
+try{favs=JSON.parse(localStorage.getItem("pk_favs")||"[]");if(favs.length)renderFavs()}catch(e){}
+</script>
+</body>
+</html>
